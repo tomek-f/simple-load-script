@@ -31,6 +31,9 @@
 - bump lint-staged (17.6.1), oxfmt (0.79.0) and oxlint (1.94.0)
 - format markdown files in `docs` with oxfmt; remove `[*.md]` override from `.editorconfig`
 - bump pnpm (12.21.0)
+- bump @types/node (26.6.11), lint-staged (17.6.3), oxfmt (0.81.0), oxlint (1.96.0) and pnpm (12.25.1)
+- move `allowBuilds` to `permissions` in `pnpm-workspace.yaml`
+- approve tsdown agent skills (linked into `.claude/skills`)
 
 ## 2.2.0
 

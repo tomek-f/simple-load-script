@@ -71,12 +71,12 @@
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
         "@types/jsdom": "^30.0.0",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "husky": "^9.1.7",
         "jsdom": "31.0.1",
-        "lint-staged": "^17.6.1",
-        "oxfmt": "0.79.0",
-        "oxlint": "1.94.0",
+        "lint-staged": "^17.6.3",
+        "oxfmt": "0.81.0",
+        "oxlint": "1.96.0",
         "publint": "^0.3.25",
         "tsdown": "0.23.7",
         "typescript": "7.0.2"
@@ -84,7 +84,7 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.21.0",
+            "version": "12.25.1",
             "onFail": "download"
         },
         "runtime": {
