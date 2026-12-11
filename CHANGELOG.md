@@ -34,6 +34,8 @@
 - bump @types/node (26.6.11), lint-staged (17.6.3), oxfmt (0.81.0), oxlint (1.96.0) and pnpm (12.25.1)
 - move `allowBuilds` to `permissions` in `pnpm-workspace.yaml`
 - approve tsdown agent skills (linked into `.claude/skills`)
+- bump @types/node (26.6.12), jsdom (31.1.0), lint-staged (17.7.0), oxfmt (0.82.0), oxlint (1.97.0), tsdown (0.23.10) and pnpm (12.29.0)
+- bump actions/upload-artifact (v7.0.2), tomek-f/action-pnpm (v2.1.0) and zizmorcore/zizmor-action (v0.9.2)
 
 ## 2.2.0
 

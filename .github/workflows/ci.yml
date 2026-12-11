@@ -16,7 +16,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm build
 
     package-check:
@@ -25,7 +25,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm check-package
 
     lint:
@@ -34,7 +34,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm lint
 
     types:
@@ -43,7 +43,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm check-types
 
     format-check:
@@ -52,7 +52,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm format-check
 
     test:
@@ -61,9 +61,9 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: tomek-f/action-pnpm@680dabcd30d0e7f9a8a7907918c54a044204a9af # v2.0.0
+            - uses: tomek-f/action-pnpm@552d674a35202ff7a09d6e0b3c448ad4bd999c52 # v2.1.0
             - run: pnpm test-ci
-            - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
                   name: test-reports
                   path: ./test-reports/junit.xml
@@ -74,6 +74,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: zizmorcore/zizmor-action@3dc1ecc9bcb9e94e9b2c709687979e1298497054 # v0.6.2
+            - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
               with:
                   advanced-security: false
