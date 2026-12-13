@@ -2,6 +2,7 @@
 
 ## 3.0.0 (TO BE RELEASED)
 
+- document pnpm-generated skill links in `.agents/skills`
 - update deps
 - switch to pnpm
 - move tests from vitest to node:test and node:assert/strict
