@@ -13,6 +13,7 @@ The role of this file is to describe common mistakes and confusion points that a
 - Update `CHANGELOG.md` (unreleased section) in the same commit/PR as the change. Easy to forget; it was missed for husky/lint-staged (#181).
 - `attw --pack` fails (`npm pack` → `EBADDEVENGINES`, `devEngines` requires pnpm). Use `pnpm check-package`, which packs with pnpm.
 - jsdom does not load scripts; tests use `mockScriptLoad` (`test/utils.ts`) to fire `load`/`error`.
+- `mockScriptLoad` fires events even for script types browsers skip. Test unsupported types without the mock and assert that no script was inserted. jsdom lacks `noModule`, so simulate it when testing module-capable browsers.
 - Run `pnpm dedupe` after every `pnpm install`/`pnpm update`/`pnpm add` that changes `pnpm-lock.yaml`.
 - pnpm links approved dependency agent skills (`permissions.<pkg>.skills` in `pnpm-workspace.yaml`) into `.claude/skills` or `.agents/skills` as symlinks. Check both directories after installation and commit only the pnpm-managed `.gitignore` files.
 

@@ -2,6 +2,10 @@
 
 ## 3.0.0 (TO BE RELEASED)
 
+- reject unsupported script types and skipped classic `nomodule` scripts before insertion
+- remove event listeners if setting `src` or appending the script throws
+- narrow single-script TypeScript results for URL strings and known `removeScript` values
+- **BREAKING CHANGE** reject non-string `url` values
 - document pnpm-generated skill links in `.agents/skills`
 - update deps
 - switch to pnpm

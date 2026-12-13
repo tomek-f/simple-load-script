@@ -1,3 +1,4 @@
+import { getEventListeners } from 'node:events';
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import simpleLoadScript from '../src/index.ts';
@@ -66,3 +67,24 @@ test('abort after load does nothing', async (t) => {
     assert.ok(script instanceof window.HTMLScriptElement);
     assert.strictEqual(window.document.querySelector('script'), script);
 });
+
+for (const operation of ['src', 'appendChild']) {
+    test(`cleans up the abort listener when ${operation} throws`, async (t) => {
+        const { signal } = new AbortController();
+        const error = new Error(operation);
+        const fail = (): never => {
+            throw error;
+        };
+        if (operation === 'src') {
+            t.mock.setter(window.HTMLScriptElement.prototype, 'src', fail);
+        } else {
+            t.mock.method(window.document.head, 'appendChild', fail);
+        }
+
+        await assert.rejects(
+            simpleLoadScript({ signal, url: URL }),
+            (err) => err === error,
+        );
+        assert.deepStrictEqual(getEventListeners(signal, 'abort'), []);
+    });
+}

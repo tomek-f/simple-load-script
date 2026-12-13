@@ -49,3 +49,53 @@ test('url wins over attrs.src', async (t) => {
 
     assert.strictEqual(script?.getAttribute('src'), URL);
 });
+
+test('rejects unsupported script types before insertion', async () => {
+    const invalid: Record<string, string>[] = [
+        { TYPE: 'application/json' },
+        { type: 'importmap' },
+        { type: 'text/javascript; charset=utf-8' },
+        { type: '   ' },
+        { language: 'vbscript' },
+    ];
+    await Promise.all(
+        invalid.map(async (attrs) => {
+            await assert.rejects(
+                simpleLoadScript({ attrs, url: URL }),
+                /Unsupported script type/u,
+            );
+        }),
+    );
+    assert.strictEqual(window.document.querySelector('script'), null);
+});
+
+test('accepts classic and module scripts', async (t) => {
+    mockScriptLoad(t, window.document.head);
+    const types = [
+        '',
+        ' Text/JavaScript ',
+        'application/javascript',
+        'text/javascript1.5',
+        'MODULE',
+    ];
+    await Promise.all(
+        types.map(async (type) => {
+            const script = await simpleLoadScript({
+                attrs: { type },
+                url: URL,
+            });
+            assert.strictEqual(script.type, type);
+        }),
+    );
+});
+
+test('rejects skipped classic scripts in module-capable browsers', async (t) => {
+    const script = window.document.createElement('script');
+    Object.defineProperty(script, 'noModule', { value: true });
+    t.mock.method(window.document, 'createElement', () => script);
+    await assert.rejects(
+        simpleLoadScript({ attrs: { nomodule: '' }, url: URL }),
+        /nomodule/u,
+    );
+    assert.strictEqual(script.isConnected, false);
+});
