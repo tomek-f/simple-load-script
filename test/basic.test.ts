@@ -16,7 +16,7 @@ afterEach(() => {
 test('load url ok', async (t) => {
     mockScriptLoad(t, window.document.head);
 
-    const scriptRef = await simpleLoadScript(URL);
+    const scriptRef: HTMLScriptElement = await simpleLoadScript(URL);
 
     assert.ok(scriptRef instanceof window.HTMLScriptElement);
     assert.strictEqual(scriptRef.getAttribute('src'), URL);
@@ -26,7 +26,7 @@ test('load url ok', async (t) => {
 test('load config ok', async (t) => {
     mockScriptLoad(t, window.document.head);
 
-    const scriptRef = await simpleLoadScript({ url: URL });
+    const scriptRef: HTMLScriptElement = await simpleLoadScript({ url: URL });
 
     assert.ok(scriptRef instanceof window.HTMLScriptElement);
     assert.strictEqual(scriptRef.getAttribute('src'), URL);
@@ -49,7 +49,10 @@ test('settles when the script is detached before load', async (t) => {
         return 'load';
     });
 
-    const scriptRef = await simpleLoadScript({ removeScript: true, url: URL });
+    const scriptRef: undefined = await simpleLoadScript({
+        removeScript: true,
+        url: URL,
+    });
 
     assert.strictEqual(scriptRef, undefined);
 });
@@ -70,6 +73,11 @@ describe('wrong config error', () => {
     });
     test('empty url', async () => {
         await assert.rejects(simpleLoadScript({ url: '' }), message);
+    });
+    test('non-string url', async () => {
+        // @ts-expect-error Testing wrong config
+        await assert.rejects(simpleLoadScript({ url: 123 }), message);
+        assert.strictEqual(window.document.querySelector('script'), null);
     });
     test('bad config', async () => {
         await assert.rejects(

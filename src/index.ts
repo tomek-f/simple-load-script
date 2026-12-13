@@ -7,6 +7,33 @@ interface Config {
     signal?: AbortSignal;
 }
 
+// JavaScript MIME type essences, including legacy aliases.
+// https://mimesniff.spec.whatwg.org/#javascript-mime-type
+const javascriptType =
+    /^(?:(?:application|text)\/(?:x-)?(?:java|ecma)script|text\/(?:javascript1\.[0-5]|jscript|livescript))$/u;
+
+function validateScriptType(script: HTMLScriptElement): void {
+    const type = script.getAttribute('type');
+    if (type?.toLowerCase() === 'module') {
+        return;
+    }
+
+    const language = script.getAttribute('language');
+    const mime = type == null && language ? `text/${language}` : (type ?? '');
+    // Only the type attribute allows surrounding ASCII whitespace.
+    const normalized =
+        type == null
+            ? mime
+            : type.replaceAll(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/gu, '');
+    if (mime && !javascriptType.test(normalized.toLowerCase())) {
+        throw new Error(`Unsupported script type: ${mime}`);
+    }
+
+    if (script.hasAttribute('nomodule') && 'noModule' in script) {
+        throw new Error('Classic script skipped by nomodule');
+    }
+}
+
 function getTarget(
     insertInto: string | null,
     inBody: boolean,
@@ -24,7 +51,12 @@ function loadScript(
         const options: Config | null | undefined =
             typeof config === 'string' ? { url: config } : config;
 
-        if (options == null || typeof options !== 'object' || !options.url) {
+        if (
+            options == null ||
+            typeof options !== 'object' ||
+            typeof options.url !== 'string' ||
+            !options.url
+        ) {
             reject(new Error('Object with url or url string needed'));
             return;
         }
@@ -58,6 +90,8 @@ function loadScript(
             }
         }
 
+        validateScriptType(script);
+
         const cleanup = (): void => {
             script.removeEventListener('load', onLoad);
             script.removeEventListener('error', onError);
@@ -86,14 +120,25 @@ function loadScript(
         script.addEventListener('load', onLoad);
         script.addEventListener('error', onError);
         signal?.addEventListener('abort', onAbort);
-        script.src = url;
-        where.appendChild(script);
+        try {
+            script.src = url;
+            where.appendChild(script);
+        } catch (error) {
+            cleanup();
+            reject(error);
+        }
     });
 }
 
 function simpleLoadScript(
     config: (Config | string)[],
 ): Promise<(HTMLScriptElement | undefined)[]>;
+function simpleLoadScript(
+    config: string | (Config & { removeScript?: false }),
+): Promise<HTMLScriptElement>;
+function simpleLoadScript(
+    config: Config & { removeScript: true },
+): Promise<undefined>;
 function simpleLoadScript(
     config: Config | string,
 ): Promise<HTMLScriptElement | undefined>;

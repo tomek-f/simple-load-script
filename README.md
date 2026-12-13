@@ -152,7 +152,7 @@ try {
 }
 ```
 
-### Browser global (UMD)
+### Browser global (UMD, upcoming v3)
 
 ```html
 <script src="https://unpkg.com/simple-load-script@3"></script>
@@ -199,12 +199,14 @@ const defaultConfig = {
 };
 ```
 
-- `url` - script URL (required, non-empty); always wins over `attrs.src`
+- `url` - script URL (required, non-empty string); always wins over `attrs.src`
 - `attrs` - attributes to set on the script tag (`type`, `id`, `nonce`, `crossorigin`, `integrity`, &hellip;)
 - `inBody` - append to `document.body` instead of `document.head`
 - `insertInto` - [CSS selector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) of the element to insert the script into. Overrides `inBody`.
 - `removeScript` - remove the script tag after it loads or fails to load; the promise then resolves to `undefined`
 - `signal` - `AbortSignal` to cancel waiting (see [Cancel / timeout](#cancel--timeout))
+
+Use an empty `type`, a JavaScript MIME type such as `text/javascript`, or `module`. You can also omit `type` for classic JavaScript.
 
 ## Errors
 
@@ -212,8 +214,10 @@ The promise rejects with an `Error`:
 
 | Message                                | When                                                                               |
 | -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Object with url or url string needed` | argument is missing, `null`, an empty string or an object without `url`            |
+| `Object with url or url string needed` | the URL is missing, empty or not a string                                          |
 | `No DOM element to append script`      | `insertInto` selector matched nothing                                              |
+| `Unsupported script type: <type>`      | `type` or the legacy `language` attribute specifies an unsupported script type     |
+| `Classic script skipped by nomodule`   | the browser supports modules and would skip this classic script                    |
 | `Loading script error: <url>`          | the script failed to load; `err.cause` is the DOM `error` event                    |
 | `signal.reason`                        | the `signal` was aborted (for example a `TimeoutError` from `AbortSignal.timeout`) |
 
