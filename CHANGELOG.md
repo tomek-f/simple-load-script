@@ -41,6 +41,8 @@
 - approve tsdown agent skills (linked into `.claude/skills`)
 - bump @types/node (26.6.12), jsdom (31.1.0), lint-staged (17.7.0), oxfmt (0.82.0), oxlint (1.97.0), tsdown (0.23.10) and pnpm (12.29.0)
 - bump actions/upload-artifact (v7.0.2), tomek-f/action-pnpm (v2.1.0) and zizmorcore/zizmor-action (v0.9.2)
+- bump @arethetypeswrong/cli (0.18.6), jsdom (31.3.0), oxfmt (0.83.0), oxlint (1.98.0), typescript (7.1.2) and pnpm (12.30.1)
+- pin exact versions for all devDependencies in `package.json`
 
 ## 2.2.0
 
