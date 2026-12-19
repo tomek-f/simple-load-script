@@ -1,5 +1,7 @@
 strictDepBuilds: true
 
+savePrefix: ''
+
 minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
