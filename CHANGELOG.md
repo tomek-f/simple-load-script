@@ -7,7 +7,8 @@
 - narrow single-script TypeScript results for URL strings and known `removeScript` values
 - **BREAKING CHANGE** reject non-string `url` values
 - document pnpm-generated skill links in `.agents/skills`
-- remove unused `__update`, `__update-interactive`, `__update-latest` and `__update-interactive-latest` scripts
+- remove unused `__update`, `__update-interactive` and `__update-latest` scripts
+- set `savePrefix: ''` so `pnpm add` and `pnpm update --latest` keep exact versions
 - update deps
 - switch to pnpm
 - move tests from vitest to node:test and node:assert/strict
