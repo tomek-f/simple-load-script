@@ -46,6 +46,7 @@
 - bump @arethetypeswrong/cli (0.18.6), jsdom (31.3.0), oxfmt (0.83.0), oxlint (1.98.0), typescript (7.1.2) and pnpm (12.30.1)
 - pin exact versions for all devDependencies in `package.json`
 - bump tomek-f/action-pnpm (v2.2.0)
+- bump lint-staged (17.7.1), oxfmt (0.84.0), oxlint (1.99.0), tsdown (0.23.12) and pnpm (12.31.0)
 
 ## 2.2.0
 
