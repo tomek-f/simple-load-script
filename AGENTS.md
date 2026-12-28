@@ -17,6 +17,7 @@ The role of this file is to describe common mistakes and confusion points that a
 - Run `pnpm dedupe` after every `pnpm install`/`pnpm update`/`pnpm add` that changes `pnpm-lock.yaml`.
 - `pnpm outdated` includes `devEngines.runtime` and can report the lower bound of the Node range as the current version. Pass explicit package names to `pnpm update --latest` when preserving the Node requirement.
 - pnpm links approved dependency agent skills (`permissions.<pkg>.skills` in `pnpm-workspace.yaml`) into `.claude/skills` or `.agents/skills` as symlinks. Check both directories after installation and commit only the pnpm-managed `.gitignore` files.
+- After a tsdown update, pnpm can leave a dangling `tsdown` symlink in both skill directories and generate `pnpm-tsdown-tsdown` links. Verify the dangling links point to the old install, remove them, then run `pnpm install --frozen-lockfile` to regenerate the links and ignores.
 
 ## Documentation
 

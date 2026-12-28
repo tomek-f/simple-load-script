@@ -47,6 +47,7 @@
 - pin exact versions for all devDependencies in `package.json`
 - bump tomek-f/action-pnpm (v2.2.0)
 - bump lint-staged (17.7.1), oxfmt (0.84.0), oxlint (1.99.0), tsdown (0.23.12) and pnpm (12.31.0)
+- bump oxfmt (0.85.0), oxlint (1.100.0) and tsdown (0.23.13)
 
 ## 2.2.0
 
